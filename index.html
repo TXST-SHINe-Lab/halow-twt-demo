@@ -77,6 +77,9 @@ b, strong { font-weight:600; }
 .featured ol { margin:4px 0 0; padding-left:1.4em; } .featured li + li { margin-top:4px; } .featured ol + p { margin-top:8px; }
 .byline span { display:block; color:var(--ink3); font-weight:400; font-size:0.92rem; }
 .lede { font-size:1.04rem; color:var(--ink2); max-width:none; }
+.update { font-size:0.98rem; color:var(--ink2); padding:14px 18px; border:1px solid var(--line); border-left:4px solid var(--ours); border-radius:8px; background:var(--ours-wash); display:grid; gap:8px; }
+.update .eyebrow { color:var(--ours); }
+.update ul { margin:0; padding-left:1.2em; color:var(--ink); } .update li + li { margin-top:4px; } .update .result { color:var(--ink); } .update li, .update p { text-wrap:pretty; }
 nav.toc { display:flex; flex-wrap:wrap; gap:6px 14px; padding:16px 0 0; font-size:0.92rem; }
 nav.toc a { color:var(--ink2); text-decoration:none; border-bottom:1px solid var(--line); }
 nav.toc a:hover { color:var(--ink); border-color:var(--ink3); }
@@ -250,6 +253,16 @@ table.params td { color:var(--ink2); }
       <li><a href="https://doi.org/10.1145/3842432.3843784" target="_blank" rel="noopener">Co-Designing TWT Scheduling and RF Energy Harvesting for Sustainable Heterogeneous Wi-Fi: A Deep Reinforcement Learning Approach</a>, MobiArch 2026 [<a href="https://github.com/ahmedmaksud/PowerCast-TWT-DRL-DynamicTraffic--MobiArch26" target="_blank" rel="noopener">repo</a>]</li>
     </ol>
     <p>For the code of this testbed, please contact the PI, <a href="mailto:mmcarvalho@txstate.edu">Marcelo M. Carvalho</a>.</p>
+  </div>
+  <div class="update" role="note" aria-label="Update, December 2026">
+    <div class="eyebrow">Update · December 2026</div>
+    <ul>
+      <li>The testbed now has sixteen stations.</li>
+      <li>We built a digital twin of the testbed from 80 hours of its runtime data and trained a deep reinforcement learning TWT scheduler in it.</li>
+      <li>The trained scheduler now sets the TWT schedules of all sixteen stations over the air, while the network runs.</li>
+    </ul>
+    <p class="result">The scheduler transfers from the twin to the hardware without retraining and sustains the throughput of near-continuous operation at a fraction of the radio duty cycle, in close agreement with the twin&#8217;s forecast.</p>
+    <p>A paper manuscript and a new demo are under preparation, and further information will be added soon. The page below describes the six&#8209;station testbed of November 2026.</p>
   </div>
   <nav class="toc" aria-label="Sections">
     <a href="#primer">1. Background</a><a href="#goal">2. Objective</a><a href="#bench">3. Testbed</a><a href="#packing">4. TWT Setup frame</a><a href="#sending">5. Signalling path</a><a href="#reading">6. Frame handling at the STA</a><a href="#applying">7. Schedule in effect</a><a href="#checking">8. Over-the-air verification</a><a href="#video">9. Demo video</a><a href="#dashboard">10. Dashboard</a>
@@ -790,9 +803,8 @@ table.params td { color:var(--ink2); }
 <section id="next" style="padding-top:56px">
   <div class="callout">
     <div class="zoomlabel">Future work</div>
-    <p>The testbed currently switches among preset configurations.
-    The next step is to put a learned scheduler in control of it: a policy trained in simulation selects the TWT schedule, and the same one-line-per-STA interface delivers it to the STAs.
-    The energy saving of a schedule has not been measured on the boards yet; this requires a current measurement at a STA and is planned next.</p>
+    <p>Since December 2026, a learned scheduler controls the testbed (see the December 2026 update near the top of this page).
+    The energy saving of a schedule has not been measured on the boards yet; this requires current measurement at STA and is planned next.</p>
   </div>
 </section>
 
